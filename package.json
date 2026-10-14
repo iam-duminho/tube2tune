@@ -6,9 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "setup:ytdlp": "mkdir -p bin && curl -L -o bin/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos && chmod +x bin/yt-dlp"
+  },
+  "allowScripts": {
+    "ffmpeg-static": true
   },
   "dependencies": {
+    "ffmpeg-static": "^5.3.0",
     "next": "16.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"

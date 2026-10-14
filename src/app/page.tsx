@@ -1,69 +1,70 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Converter } from "@/components/converter";
+
+const steps = [
+  {
+    title: "Copy the link",
+    body: "Open the video on YouTube, tap Share, and copy its URL. Shorts and youtu.be links work too.",
+  },
+  {
+    title: "Pick a format",
+    body: "MP3 gives you 192 kbps audio for videos up to 150 minutes. MP4 gives you video up to 720p for clips up to 30 minutes.",
+  },
+  {
+    title: "Download",
+    body: "Hit Convert, check the preview, then press Download. The file is saved straight to your device.",
+  },
+];
+
+const features = [
+  { title: "No account", body: "Nothing to register. Paste a link and go." },
+  { title: "Any device", body: "Works in any modern browser on desktop, tablet, or phone." },
+  { title: "Nothing stored", body: "Files stream straight to you and are never kept on our server." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="bg-gradient-to-b from-white to-background px-4 pb-16 pt-14 text-center">
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          YouTube to <span className="text-brand">MP3</span> Converter
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-neutral-600">
+          Turn any YouTube video into an MP3 or MP4 file in seconds. It&apos;s free and you don&apos;t need to sign up.
+        </p>
+        <div className="mt-8">
+          <Converter />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <p className="mt-4 text-xs text-neutral-400">
+          By using Tube2Tune you agree to our <Link href="/terms" className="underline">Terms of Use</Link>.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-12">
+        <h2 className="text-center text-2xl font-bold">How it works</h2>
+        <ol className="mt-8 grid gap-6 sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand/10 font-bold text-brand">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 font-semibold">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-16">
+        <div className="grid gap-6 sm:grid-cols-3">
+          {features.map((f) => (
+            <div key={f.title} className="text-center">
+              <h3 className="font-semibold">{f.title}</h3>
+              <p className="mt-1 text-sm text-neutral-600">{f.body}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
